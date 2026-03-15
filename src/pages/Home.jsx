@@ -1,7 +1,21 @@
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Projects from "../components/Projects";
+import Skills from "../components/Skills";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+
 const Home = () => {
   return (
     <div className="bg-black text-white min-h-screen">
-      <h1 className="text-5xl font-bold text-center pt-20">Hello, I'm Yuki</h1>
+      <Navbar />
+      <Hero />
+      <About />
+      <Projects />
+      <Skills />
+      <Contact />
+      <Footer />
     </div>
   );
 };
