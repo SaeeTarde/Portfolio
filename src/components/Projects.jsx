@@ -48,6 +48,32 @@ const projects = [
       },
     ],
   },
+
+{
+  number: "04",
+  title: "Smart Waste Analytics ♻️",
+  description:
+    "An AI-powered waste classification and recommendation system using MobileNetV2 and transfer learning to identify waste categories from images. Integrates a FastAPI backend with a sustainability engine that provides disposal recommendations, confidence scores and eco-scores.",
+  tags: [
+    "Python",
+    "TensorFlow",
+    "MobileNetV2",
+    "Deep Learning",
+    "FastAPI",
+    "Computer Vision",
+    "ESP32",
+    "IoT"
+  ],
+  color: "#45d483",
+  icon: "♻️",
+  domain: "AI / IoT / Sustainability",
+  links: [
+    {
+      label: "GitHub",
+      href: "https://github.com/SaeeTarde/smart-waste-classification",
+    },
+  ],
+},
 ];
 
 const ProjectCard = ({ project, index }) => {
