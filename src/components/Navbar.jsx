@@ -1,5 +1,15 @@
 import { useState, useEffect } from "react";
 
+// label = what is shown, id = the section id it scrolls to
+const links = [
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Projects", id: "projects" },
+  { label: "Skills", id: "skills" },
+  { label: "LeetCode", id: "stats" },
+  { label: "Contact", id: "contact" },
+];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -12,7 +22,6 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const sections = ["about", "projects", "skills", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,21 +30,12 @@ const Navbar = () => {
       },
       { rootMargin: "-40% 0px -55% 0px" },
     );
-    sections.forEach((id) => {
+    links.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
   }, []);
-
-  const links = [
-    "About",
-    "Projects",
-    "Skills",
-    "Experience",
-    "Stats",
-    "Contact",
-  ];
 
   return (
     <nav
@@ -87,25 +87,22 @@ const Navbar = () => {
           className="hidden md:flex items-center gap-[10px]"
           style={{ listStyle: "none", margin: 0, padding: 0 }}
         >
-          {links.map((link) => (
-            <li key={link}>
+          {links.map(({ label, id }) => (
+            <li key={id}>
               <a
-                href={`#${link.toLowerCase()}`}
+                href={`#${id}`}
                 className="nav-link"
-                style={{
-                  color:
-                    activeSection === link.toLowerCase() ? "#fff" : undefined,
-                }}
+                style={{ color: activeSection === id ? "#fff" : undefined }}
               >
-                {link}
-                {activeSection === link.toLowerCase() && (
+                {label}
+                {activeSection === id && (
                   <span
                     style={{
                       position: "absolute",
                       bottom: "-4px",
                       left: 0,
                       width: "100%",
-                      height: "10px",
+                      height: "2px",
                       background:
                         "linear-gradient(90deg, #ff4dc4, transparent)",
                       borderRadius: "9999px",
@@ -130,7 +127,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-all duration-300"
+          className="md:hidden flex flex-col rounded-lg transition-all duration-300"
           style={{
             background: menuOpen ? "rgba(255,77,196,0.1)" : "transparent",
             border: "1px solid rgba(255,77,196,0.2)",
@@ -184,7 +181,7 @@ const Navbar = () => {
       <div
         className="md:hidden overflow-hidden transition-all duration-500"
         style={{
-          maxHeight: menuOpen ? "400px" : "0",
+          maxHeight: menuOpen ? "460px" : "0",
           opacity: menuOpen ? 1 : 0,
         }}
       >
@@ -205,10 +202,10 @@ const Navbar = () => {
               gap: "0.25rem",
             }}
           >
-            {links.map((link, i) => (
-              <li key={link}>
+            {links.map(({ label, id }) => (
+              <li key={id}>
                 <a
-                  href={`#${link.toLowerCase()}`}
+                  href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
                   style={{
                     display: "flex",
@@ -221,17 +218,13 @@ const Navbar = () => {
                     fontSize: "0.9rem",
                     letterSpacing: "0.05em",
                     textTransform: "uppercase",
-                    color:
-                      activeSection === link.toLowerCase()
-                        ? "#ff4dc4"
-                        : "#8892a4",
+                    color: activeSection === id ? "#ff4dc4" : "#8892a4",
                     background:
-                      activeSection === link.toLowerCase()
+                      activeSection === id
                         ? "rgba(255,77,196,0.08)"
                         : "transparent",
                     textDecoration: "none",
                     transition: "all 0.2s ease",
-                    animationDelay: `${i * 0.05}s`,
                   }}
                 >
                   <span
@@ -241,10 +234,10 @@ const Navbar = () => {
                       borderRadius: "50%",
                       background: "#ff4dc4",
                       flexShrink: 0,
-                      opacity: activeSection === link.toLowerCase() ? 1 : 0.3,
+                      opacity: activeSection === id ? 1 : 0.3,
                     }}
                   />
-                  {link}
+                  {label}
                 </a>
               </li>
             ))}

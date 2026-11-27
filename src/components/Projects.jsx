@@ -6,45 +6,47 @@ const projects = [
     number: "01",
     title: "SoulLines 🌸",
     description:
-      "A full-stack quote sharing platform where users can post, like, save, and explore quotes with personalized feeds and clean UI.",
-    tags: ["React", "Node.js", "MongoDB", "JWT", "Cloudinary"],
+      "A full-stack, Pinterest-inspired quote sharing platform with likes, saves, comments, tag-based search and personalized feeds. Uses JWT access/refresh auth with HTTP cookies and Cloudinary for image uploads.",
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Cloudinary"],
     color: "#ff4dc4",
     icon: "💬",
-    link: "https://github.com/SaeeTarde/SoulLines_Quotes",
     domain: "Full Stack",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/SaeeTarde/SoulLines_Quotes",
+      },
+    ],
   },
   {
     number: "02",
-    title: "Seamless Share",
+    title: "Photo Booth 📸",
     description:
-      "A temporary file sharing app with 6-digit code access and auto-deletion after 3 minutes for secure and fast transfers.",
-    tags: ["Node.js", "Express", "MongoDB", "GridFS"],
+      "A real-time two-person photo booth: WebRTC video calls, a WebSocket room that syncs the countdown so both cameras capture at the same moment, plus photo filters and a live face-tracking filter.",
+    tags: ["Node.js", "WebSocket", "WebRTC", "Canvas API", "face-api.js"],
     color: "#7c6dff",
-    icon: "📁",
-    link: "https://seamlessshare.koyeb.app",
-    domain: "Full Stack",
+    icon: "🎞️",
+    domain: "Real-Time / Full Stack",
+    links: [
+      { label: "Live Demo", href: "https://photo-booth-fbb7.onrender.com/" },
+      { label: "GitHub", href: "https://github.com/SaeeTarde/Photo-Booth" },
+    ],
   },
   {
     number: "03",
-    title: "Smart Waste Classification ♻️",
+    title: "Smart Leave Management Engine",
     description:
-      "AI-powered system that classifies waste using CNN and provides eco-friendly disposal recommendations via FastAPI.",
-    tags: ["Python", "TensorFlow", "FastAPI", "MobileNetV2"],
-    color: "#06d6a0",
-    icon: "🧠",
-    link: "https://github.com/SaeeTarde/smart-waste-classification",
-    domain: "AI / ML",
-  },
-  {
-    number: "04",
-    title: "SmartLeave System",
-    description:
-      "Serverless AWS-based leave management system with multi-level approvals, automation workflows, and secure token-based actions.",
-    tags: ["AWS", "Lambda", "DynamoDB", "Step Functions"],
+      "A serverless multi-level approval workflow built with Step Functions and Lambda that enforces leave quotas and sends SES alerts, exposed through API Gateway REST APIs.",
+    tags: ["AWS", "Lambda", "Step Functions", "API Gateway", "SES"],
     color: "#f6a740",
     icon: "☁️",
-    link: "https://github.com/ajayabd17/Smart-Leave-Absence-Management-Engine-",
-    domain: "AWS Cloud / Full Stack",
+    domain: "AWS Cloud / Serverless",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/MEENAKSHYDARISH/Smart-Leave-Absence-Management-Engine-",
+      },
+    ],
   },
 ];
 
@@ -67,7 +69,6 @@ const ProjectCard = ({ project, index }) => {
         style={{
           padding: "2rem",
           height: "100%",
-          cursor: "pointer",
           position: "relative",
         }}
         onMouseEnter={() => setHovered(true)}
@@ -110,6 +111,7 @@ const ProjectCard = ({ project, index }) => {
               fontSize: "0.85rem",
               color: hovered ? project.color : "rgba(136,146,164,0.3)",
               letterSpacing: "0.08em",
+              transition: "color 0.3s ease",
             }}
           >
             {project.number}
@@ -181,34 +183,40 @@ const ProjectCard = ({ project, index }) => {
           ))}
         </div>
 
-        {/* CTA */}
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noreferrer"
-          style={{
-            color: hovered ? project.color : "#8892a4",
-            fontSize: "0.82rem",
-            fontWeight: 600,
-            textTransform: "uppercase",
-            textDecoration: "none",
-            display: "flex",
-            alignItems: "center",
-            gap: "0.4rem",
-          }}
-        >
-          Github Link
-          <span
-            style={{
-              fontSize: "1rem",
-              transition: "transform 0.3s ease",
-              display: "inline-block",
-              transform: hovered ? "translateX(4px)" : "none",
-            }}
-          >
-            ↗
-          </span>
-        </a>
+        {/* Links */}
+        <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                color: hovered ? project.color : "#8892a4",
+                fontSize: "0.82rem",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                textDecoration: "none",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                transition: "color 0.3s ease",
+              }}
+            >
+              {link.label}
+              <span
+                style={{
+                  fontSize: "1rem",
+                  transition: "transform 0.3s ease",
+                  display: "inline-block",
+                  transform: hovered ? "translateX(4px)" : "none",
+                }}
+              >
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
 
         {/* Glow line */}
         <div
@@ -220,6 +228,7 @@ const ProjectCard = ({ project, index }) => {
             height: "2px",
             background: `linear-gradient(90deg, ${project.color}, transparent)`,
             opacity: hovered ? 1 : 0,
+            transition: "opacity 0.35s ease",
           }}
         />
       </div>
@@ -244,8 +253,8 @@ const Projects = () => {
           </h2>
 
           <p style={{ color: "#8892a4", maxWidth: "500px", marginTop: "1rem" }}>
-            A blend of full-stack, AI, and cloud projects — built to solve real
-            problems and create meaningful impact.
+            A blend of full-stack, real-time and cloud projects — built to solve
+            real problems and create meaningful impact.
           </p>
         </motion.div>
 

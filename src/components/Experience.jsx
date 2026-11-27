@@ -5,11 +5,19 @@ const experienceData = [
   {
     role: "Cloud Intern",
     company: "F13 Technologies, Delhi (Remote)",
-    duration: "Jan 2026 – Apr 2026 (Ongoing)",
+    duration: "Jan 2026 – Apr 2026",
     points: [
-      "Completed 6 AWS certifications and hands-on labs during initial training phase.",
-      "Working on real-world cloud projects involving deployment and infrastructure setup.",
-      "Gaining practical experience with cloud services, monitoring, and scalable architectures.",
+      "Completed 6 AWS Partner accreditations with hands-on labs before starting project work.",
+      "Built three serverless AWS projects using Lambda, Step Functions, API Gateway, DynamoDB, S3, Rekognition and SES.",
+    ],
+    badgesLabel: "AWS Partner Accreditations",
+    badges: [
+      "Technical",
+      "Cloud Economics",
+      "Workload Migration",
+      "Digital Sovereignty",
+      "Container",
+      "Generative AI",
     ],
     color: "#ff4dc4",
     icon: "☁️",
@@ -19,88 +27,57 @@ const experienceData = [
 const internProjects = [
   {
     number: "01",
-    title: "Smart Leave & Absence Management Engine",
-    duration: "7 Days",
-    icon: "🗓",
+    title: "Face Recognition Attendance System",
+    category: "AWS Rekognition",
+    icon: "👤",
     color: "#ff4dc4",
     overview:
-      "Full-cycle leave management system — employees apply, managers approve via structured workflow, quotas auto-enforced, HR gets a live absence calendar.",
-    tags: [
-      "DynamoDB",
-      "Step Functions",
-      "SNS",
-      "SES",
-      "Lambda",
-      "S3",
-      "Cognito",
-    ],
+      "A real-time biometric attendance system built on AWS using face matching.",
+    tags: ["Rekognition", "S3", "Lambda", "DynamoDB"],
     highlights: [
-      "DynamoDB schema: leave_requests + leave_balances with configurable quota rules",
-      "Multi-level Step Functions approval (manager → HR Admin for >5-day leaves)",
-      "Auto quota enforcement & conflict detection on submission via Lambda",
-      "Weekly EventBridge Lambda for carry-forward balance credits & SES summaries",
-      "Frontend: Employee apply form + Manager team absence calendar hosted on S3",
+      "Amazon Rekognition for real-time face matching",
+      "S3 pre-signed URLs for secure image uploads",
+      "Lambda matching pipeline that processes each capture",
+      "DynamoDB for attendance logging",
     ],
-    deliverables: [
-      "End-to-end demo with Step Functions screenshot",
-      "Balance logic walkthrough document",
-      "GitHub repo with DynamoDB schema & state machine definition",
-      "Edge case report (insufficient balance, overlapping dates, manager inaction)",
-    ],
+    github:
+      "https://github.com/MEENAKSHYDARISH/Serverless-Attendance-System-with-Face-Recognition",
   },
   {
     number: "02",
-    title: "Smart Employee Onboarding & Identity Service",
-    duration: "7 Days",
-    icon: "🪪",
+    title: "Smart Leave Management Engine",
+    category: "Serverless Workflow",
+    icon: "🗓",
     color: "#7c6dff",
     overview:
-      "Fully automated digital onboarding from offer-letter acceptance to Day 1 — provisioning accounts, collecting documents, assigning equipment, and sending scheduled welcome comms.",
-    tags: [
-      "Step Functions",
-      "Cognito",
-      "SES",
-      "S3",
-      "DynamoDB",
-      "Lambda",
-      "API Gateway",
-    ],
+      "A serverless multi-level approval workflow that enforces leave quotas automatically.",
+    tags: ["Step Functions", "Lambda", "SES", "API Gateway"],
     highlights: [
-      "Lambda creates employee profile in DynamoDB (UUID PK) + provisions Cognito account",
-      "Step Functions multi-stage checklist: Docs → IT Provisioning → Policy Sign-off → Manager Intro",
-      "24-hour reminder SES emails for incomplete onboarding stages",
-      "S3 document collection with server-side encryption + Lambda file validation",
-      "Two-view web app: new hire portal + HR admin pipeline dashboard",
+      "Multi-level approval workflow orchestrated with Step Functions and Lambda",
+      "Leave quotas enforced as part of the workflow",
+      "SES email alerts for workflow events",
+      "Exposed through API Gateway REST APIs",
     ],
-    deliverables: [
-      "Working onboarding flow with Step Functions execution screenshots",
-      "ER diagram of DynamoDB employee schema",
-      "Video demo: full new-hire journey to Day 1 login",
-      "Cost estimate for 50 onboarding events/month",
-    ],
+    github:
+      "https://github.com/MEENAKSHYDARISH/Smart-Leave-Absence-Management-Engine-",
   },
   {
     number: "03",
-    title: "Employee Learning & Skill Certification Tracker",
-    duration: "7 Days",
+    title: "Skill Certification Tracker",
+    category: "Serverless Learning Platform",
     icon: "🎓",
     color: "#06d6a0",
     overview:
-      "Internal LMS where HR publishes courses with quizzes, tracks completion, and auto-generates + emails certificates upon passing — fully serverless.",
-    tags: ["DynamoDB", "Lambda", "API Gateway", "SES", "S3", "SNS", "PDF Gen"],
+      "A serverless learning platform that grades quizzes and delivers certificates automatically.",
+    tags: ["Lambda", "S3", "API Gateway", "IAM", "AES-256"],
     highlights: [
-      "HR creates courses in DynamoDB with MCQ quizzes (SHA-256 hashed answers)",
-      "Lambda grading engine with 3-attempt limit enforced before scoring",
-      "Auto-generated certificate PDF on pass → stored in S3 → pre-signed URL via SES",
-      "Public GET /verify/{cert_id} endpoint for certificate authenticity check",
-      "Skill gap dashboard: employees × courses matrix with % completion per department",
+      "Lambda grading engine for quiz evaluation",
+      "Automated PDF certificate delivery via S3 pre-signed URLs",
+      "Public verification API for certificate authenticity",
+      "IAM least-privilege, S3 Lifecycle TTL and AES-256 encryption at rest",
     ],
-    deliverables: [
-      "Demo: course creation → quiz → certificate email flow",
-      "Sample generated certificate PDF",
-      "Certificate verification API test (valid & invalid cert IDs)",
-      "Skill gap dashboard with 5 employees × 3 courses",
-    ],
+    github:
+      "https://github.com/MEENAKSHYDARISH/Employee-Learning-Skill-Certification-Tracker",
   },
 ];
 
@@ -137,8 +114,7 @@ const ProjectExpandCard = ({ project, index }) => {
             width: "100%",
             background: "transparent",
             border: "none",
-            padding: "1.4rem 1.6rem",
-            paddingTop: "1.25rem",
+            padding: "1.25rem 1.6rem 1.4rem 1.6rem",
             display: "flex",
             alignItems: "center",
             gap: "1rem",
@@ -202,7 +178,7 @@ const ProjectExpandCard = ({ project, index }) => {
                   letterSpacing: "0.04em",
                 }}
               >
-                {project.duration}
+                {project.category}
               </span>
             </div>
             <h4
@@ -270,13 +246,10 @@ const ProjectExpandCard = ({ project, index }) => {
             >
               <div
                 style={{
-                  padding: "0 1.6rem 1.6rem",
+                  padding: "1.25rem 1.6rem 1.6rem 1.6rem",
                   borderTop: `1px solid ${project.color}15`,
-                  paddingTop: "1.25rem",
-                  marginTop: "0",
                 }}
               >
-                {/* Overview */}
                 <p
                   style={{
                     color: "#8892a4",
@@ -318,104 +291,79 @@ const ProjectExpandCard = ({ project, index }) => {
                   ))}
                 </div>
 
-                <div
+                {/* Highlights */}
+                <h5
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "1.25rem",
+                    fontFamily: "'Syne', sans-serif",
+                    fontWeight: 700,
+                    fontSize: "0.75rem",
+                    color: project.color,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                    marginBottom: "0.75rem",
                   }}
-                  className="exp-proj-grid"
                 >
-                  {/* Highlights */}
-                  <div>
-                    <h5
+                  What I built
+                </h5>
+                <ul
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: "0 0 1.4rem 0",
+                  }}
+                >
+                  {project.highlights.map((h, i) => (
+                    <li
+                      key={i}
                       style={{
-                        fontFamily: "'Syne', sans-serif",
-                        fontWeight: 700,
-                        fontSize: "0.75rem",
-                        color: project.color,
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        marginBottom: "0.75rem",
+                        display: "flex",
+                        gap: "0.6rem",
+                        alignItems: "flex-start",
+                        marginBottom: "0.55rem",
+                        color: "#8892a4",
+                        fontSize: "0.82rem",
+                        lineHeight: 1.65,
                       }}
                     >
-                      Key Features
-                    </h5>
-                    <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                      {project.highlights.map((h, i) => (
-                        <li
-                          key={i}
-                          style={{
-                            display: "flex",
-                            gap: "0.6rem",
-                            alignItems: "flex-start",
-                            marginBottom: "0.55rem",
-                            color: "#8892a4",
-                            fontSize: "0.8rem",
-                            lineHeight: 1.65,
-                          }}
-                        >
-                          <span
-                            style={{
-                              color: project.color,
-                              marginTop: "0.25rem",
-                              flexShrink: 0,
-                              fontSize: "0.55rem",
-                            }}
-                          >
-                            ◆
-                          </span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                      <span
+                        style={{
+                          color: project.color,
+                          marginTop: "0.25rem",
+                          flexShrink: 0,
+                          fontSize: "0.55rem",
+                        }}
+                      >
+                        ◆
+                      </span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
 
-                  {/* Deliverables */}
-                  <div>
-                    <h5
-                      style={{
-                        fontFamily: "'Syne', sans-serif",
-                        fontWeight: 700,
-                        fontSize: "0.75rem",
-                        color: project.color,
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        marginBottom: "0.75rem",
-                      }}
-                    >
-                      Deliverables
-                    </h5>
-                    <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                      {project.deliverables.map((d, i) => (
-                        <li
-                          key={i}
-                          style={{
-                            display: "flex",
-                            gap: "0.6rem",
-                            alignItems: "flex-start",
-                            marginBottom: "0.55rem",
-                            color: "#8892a4",
-                            fontSize: "0.8rem",
-                            lineHeight: 1.65,
-                          }}
-                        >
-                          <span
-                            style={{
-                              color: project.color,
-                              marginTop: "0.25rem",
-                              flexShrink: 0,
-                              fontSize: "0.55rem",
-                            }}
-                          >
-                            ◇
-                          </span>
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                {/* GitHub link */}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.4rem",
+                    padding: "0.45rem 1rem",
+                    borderRadius: "0.55rem",
+                    background: `${project.color}10`,
+                    border: `1px solid ${project.color}30`,
+                    color: project.color,
+                    fontFamily: "'Syne', sans-serif",
+                    fontWeight: 600,
+                    fontSize: "0.72rem",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                  }}
+                >
+                  GitHub ↗
+                </a>
               </div>
             </motion.div>
           )}
@@ -431,12 +379,6 @@ const ProjectExpandCard = ({ project, index }) => {
           }}
         />
       </div>
-
-      <style>{`
-        @media (max-width: 640px) {
-          .exp-proj-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </motion.div>
   );
 };
@@ -488,6 +430,7 @@ const ExperienceCard = ({ exp, index }) => {
             alignItems: "center",
             gap: "1rem",
             marginBottom: "1.25rem",
+            flexWrap: "wrap",
           }}
         >
           <div
@@ -507,7 +450,7 @@ const ExperienceCard = ({ exp, index }) => {
             {exp.icon}
           </div>
 
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1, minWidth: "180px" }}>
             <h3
               style={{
                 fontFamily: "'Syne', sans-serif",
@@ -559,7 +502,7 @@ const ExperienceCard = ({ exp, index }) => {
         />
 
         {/* Bullet points */}
-        <ul style={{ padding: 0, margin: "0 0 1.5rem 0", listStyle: "none" }}>
+        <ul style={{ padding: 0, margin: "0 0 1.25rem 0", listStyle: "none" }}>
           {exp.points.map((point, i) => (
             <li
               key={i}
@@ -587,6 +530,48 @@ const ExperienceCard = ({ exp, index }) => {
             </li>
           ))}
         </ul>
+
+        {/* Accreditation badges */}
+        <p
+          style={{
+            fontFamily: "'Syne', sans-serif",
+            fontSize: "0.68rem",
+            fontWeight: 700,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: "rgba(136,146,164,0.5)",
+            margin: "0 0 0.6rem",
+          }}
+        >
+          {exp.badgesLabel}
+        </p>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.45rem",
+            marginBottom: "1.6rem",
+          }}
+        >
+          {exp.badges.map((b) => (
+            <span
+              key={b}
+              style={{
+                fontSize: "0.68rem",
+                fontFamily: "'DM Sans', sans-serif",
+                fontWeight: 500,
+                letterSpacing: "0.03em",
+                background: `${exp.color}10`,
+                color: exp.color,
+                padding: "0.22rem 0.7rem",
+                borderRadius: "9999px",
+                border: `1px solid ${exp.color}25`,
+              }}
+            >
+              {b}
+            </span>
+          ))}
+        </div>
 
         {/* Dropdown toggle button */}
         <button

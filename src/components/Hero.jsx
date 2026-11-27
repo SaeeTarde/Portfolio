@@ -118,16 +118,16 @@ const Hero = () => {
             fontWeight: 300,
             fontSize: "clamp(1rem, 2.5vw, 1.25rem)",
             color: "#8892a4",
-            maxWidth: "560px",
+            maxWidth: "620px",
             margin: "0 auto 2.5rem",
             lineHeight: 1.7,
           }}
         >
-          Full Stack Web Developer and Cloud Developer , crafting{" "}
+          Final-year Electronics &amp; Computer Engineering student building{" "}
           <span style={{ color: "#c9d8ff", fontStyle: "italic" }}>
-            intuitive digital experiences
+            scalable serverless and full-stack systems
           </span>{" "}
-          that feel as good as they look.
+          on AWS.
         </motion.p>
 
         {/* CTAs */}
@@ -149,6 +149,16 @@ const Hero = () => {
             className="btn-primary"
           >
             View My Work →
+          </motion.a>
+          <motion.a
+            href="/Saee_Tarde_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="btn-ghost"
+          >
+            Resume ↓
           </motion.a>
           <motion.a
             href="#contact"

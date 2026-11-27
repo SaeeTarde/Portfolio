@@ -1,3 +1,12 @@
+const footerLinks = [
+  { label: "About", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "Projects", id: "projects" },
+  { label: "Skills", id: "skills" },
+  { label: "LeetCode", id: "stats" },
+  { label: "Contact", id: "contact" },
+];
+
 const Footer = () => {
   return (
     <footer
@@ -75,15 +84,16 @@ const Footer = () => {
             letterSpacing: "0.04em",
           }}
         >
-          © {new Date().getFullYear()} Saee. Designed &amp; built with care.
+          © {new Date().getFullYear()} Saee Tarde. Designed &amp; built with
+          care.
         </p>
 
         {/* Nav links */}
-        <div style={{ display: "flex", gap: "1.5rem" }}>
-          {["About", "Projects", "Skills", "Contact"].map((link) => (
+        <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+          {footerLinks.map(({ label, id }) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
+              key={id}
+              href={`#${id}`}
               style={{
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: "0.78rem",
@@ -97,7 +107,7 @@ const Footer = () => {
                 (e.currentTarget.style.color = "rgba(136,146,164,0.5)")
               }
             >
-              {link}
+              {label}
             </a>
           ))}
         </div>

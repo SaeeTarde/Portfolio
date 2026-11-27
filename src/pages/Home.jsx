@@ -8,6 +8,8 @@ import Experience from "../components/Experience";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import CodingStats from "../components/CodingStats";
+import Hero3D from "../components/Hero3D";
+import { ScrollProgress, CursorGlow } from "../components/Effects";
 
 const ParticleBackground = () => {
   const canvasRef = useRef(null);
@@ -22,7 +24,7 @@ const ParticleBackground = () => {
 
     const resize = () => {
       canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight; // FIXED (no scrollHeight)
+      canvas.height = window.innerHeight;
     };
 
     resize();
@@ -71,7 +73,7 @@ const ParticleBackground = () => {
     <canvas
       ref={canvasRef}
       style={{
-        position: "fixed", // FIXED (important)
+        position: "fixed",
         top: 0,
         left: 0,
         width: "100%",
@@ -110,16 +112,16 @@ const Home = () => {
           <About />
         </section>
         <section className="section projects-section">
-          <Skills />
-        </section>
-        <section className="section projects-section">
-          <CodingStats />
-        </section>
-        <section className="section projects-section">
           <Experience />
         </section>
         <section className="section projects-section">
           <Projects />
+        </section>
+        <section className="section projects-section">
+          <Skills />
+        </section>
+        <section className="section projects-section">
+          <CodingStats />
         </section>
         <section className="section projects-section">
           <Contact />

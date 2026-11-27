@@ -2,9 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import profileImg from "../assets/profile.jpg";
 
 const stats = [
-  { value: "10+", label: "Projects Made" },
-  { value: "2+", label: "Years Designing and Development" },
-  { value: "∞", label: "Cups of Coffee" },
+  { value: "9.4", label: "CGPA" },
+  { value: "400+", label: "DSA Problems" },
+  { value: "6", label: "AWS Accreditations" },
+];
+
+const focusTags = [
+  "Serverless on AWS",
+  "Full-Stack Development",
+  "DSA & Problem Solving",
+];
+
+const beyondCode = [
+  { icon: "🏐", text: "Volleyball · Best Setter, Pentacle 2025" },
+  { icon: "📰", text: "Magazine Head · E-Technical, PICT" },
+  { icon: "🤝", text: "NSS Volunteer" },
+  { icon: "🇯🇵", text: "JLPT N5" },
 ];
 
 const About = () => {
@@ -80,8 +93,9 @@ const About = () => {
                   lineHeight: 1.15,
                 }}
               >
-                Crafting interfaces that{" "}
-                <span className="gradient-text">people love</span> to use
+                Building systems that{" "}
+                <span className="gradient-text">scale</span> — and feel good to
+                use
               </h2>
 
               <p
@@ -92,13 +106,12 @@ const About = () => {
                   fontSize: "1rem",
                 }}
               >
-                I’m a third-year Electronics and Computer Engineering student at
-                Pune Institute of Computer Technology (PICT), passionate about
-                building impactful digital experiences. As a Full Stack
-                Developer and UI/UX enthusiast, I create responsive,
-                user-friendly applications with a focus on clean design and
-                usability. I also enjoy solving DSA problems, constantly
-                sharpening my logic and coding skills.
+                I’m a final-year Electronics &amp; Computer Engineering student
+                at Pune Institute of Computer Technology (PICT) with a CGPA of
+                9.4, building scalable serverless and full-stack systems on AWS.
+                I’m strong in object-oriented design, data structures &amp;
+                algorithms, operating systems and complexity analysis, with 400+
+                DSA problems solved.
               </p>
 
               <p
@@ -109,23 +122,69 @@ const About = () => {
                   fontSize: "1rem",
                 }}
               >
-                I love turning ideas into real-world projects, exploring new
-                technologies, and continuously learning. For me, coding and
-                design go hand in hand—and I’m always excited to build something
-                meaningful.
+                As a Cloud Intern at F13 Technologies, I’ve earned 6 AWS Partner
+                accreditations and built serverless projects end to end. I love
+                turning ideas into real-world products — from React and Node.js
+                apps to real-time WebRTC experiences.
               </p>
 
               <div
-                style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}
+                style={{
+                  display: "flex",
+                  gap: "0.75rem",
+                  flexWrap: "wrap",
+                  marginBottom: "1.75rem",
+                }}
               >
-                {[
-                  "Design Systems",
-                  "Component Architecture",
-                  "Motion Design",
-                ].map((tag) => (
+                {focusTags.map((tag) => (
                   <span key={tag} className="tag-chip">
                     {tag}
                   </span>
+                ))}
+              </div>
+
+              {/* Beyond code */}
+              <p
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "rgba(136,146,164,0.5)",
+                  margin: "0 0 0.75rem",
+                }}
+              >
+                Beyond code
+              </p>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "0.6rem",
+                }}
+                className="beyond-grid"
+              >
+                {beyondCode.map(({ icon, text }) => (
+                  <div
+                    key={text}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.55rem",
+                      padding: "0.55rem 0.8rem",
+                      borderRadius: "0.7rem",
+                      background: "rgba(255,255,255,0.03)",
+                      border: "1px solid rgba(255,255,255,0.06)",
+                      fontFamily: "'DM Sans', sans-serif",
+                      fontSize: "0.75rem",
+                      color: "#aab3c5",
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    <span style={{ fontSize: "1rem" }}>{icon}</span>
+                    {text}
+                  </div>
                 ))}
               </div>
             </div>
@@ -155,7 +214,7 @@ const About = () => {
                 >
                   <img
                     src={profileImg}
-                    alt="profile"
+                    alt="Saee Tarde"
                     style={{
                       width: "100%",
                       height: "100%",
@@ -177,14 +236,26 @@ const About = () => {
                 <p
                   style={{ color: "#8892a4", fontSize: "0.875rem", margin: 0 }}
                 >
-                  Software Developer
+                  Cloud &amp; Full Stack Developer
+                </p>
+                <p
+                  style={{
+                    color: "rgba(136,146,164,0.7)",
+                    fontSize: "0.75rem",
+                    margin: "0.5rem 0 0",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  B.Tech, Electronics &amp; Computer Engineering
+                  <br />
+                  PICT, Pune · 2023 – 2027
                 </p>
                 <div
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "0.4rem",
-                    marginTop: "0.75rem",
+                    marginTop: "0.9rem",
                     padding: "0.3rem 0.8rem",
                     background: "rgba(255,77,196,0.08)",
                     border: "1px solid rgba(255,77,196,0.2)",
@@ -252,6 +323,9 @@ const About = () => {
       <style>{`
         @media (max-width: 768px) {
           .md-grid-two { grid-template-columns: 1fr !important; gap: 2rem !important; }
+        }
+        @media (max-width: 480px) {
+          .beyond-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

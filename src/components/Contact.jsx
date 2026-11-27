@@ -10,8 +10,8 @@ const contactLinks = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/saee-tarde",
-    href: "https://www.linkedin.com/in/saee-tarde/",
+    value: "linkedin.com/in/saee-tarde-b98185435",
+    href: "https://www.linkedin.com/in/saee-tarde-b98185435/",
     icon: "in",
     description: "Let's connect professionally",
   },
@@ -20,7 +20,14 @@ const contactLinks = [
     value: "github.com/SaeeTarde",
     href: "https://github.com/SaeeTarde",
     icon: "⌥",
-    description: "See my open source work",
+    description: "See my code and projects",
+  },
+  {
+    label: "LeetCode",
+    value: "leetcode.com/u/Saee_Tarde",
+    href: "https://leetcode.com/u/Saee_Tarde/",
+    icon: "LC",
+    description: "Follow my DSA progress",
   },
 ];
 
@@ -95,8 +102,9 @@ const Contact = () => {
               marginBottom: "3rem",
             }}
           >
-            Open to freelance projects, internships, and full-time roles. If you
-            have an idea or opportunity — I'd love to hear about it.
+            Open to internships and full-time roles in cloud and full-stack
+            development. If you have an idea or opportunity — I'd love to hear
+            about it.
           </p>
         </motion.div>
 
@@ -156,12 +164,12 @@ const Contact = () => {
                   marginBottom: "2rem",
                 }}
               >
-                Drop me an email and I'll get back to you within 24 hours. I'm
-                always excited to talk design, code, or creative ideas.
+                Drop me an email and I'll get back to you as soon as I can. I'm
+                always excited to talk cloud, code, or creative ideas.
               </p>
 
               <motion.a
-                href="mailto:your@email.com"
+                href="mailto:saeetarde@gmail.com"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 className="btn-primary"
@@ -214,7 +222,7 @@ const Contact = () => {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1rem",
+                    fontSize: link.icon.length > 1 ? "0.8rem" : "1rem",
                     color: "#ff4dc4",
                     flexShrink: 0,
                     fontFamily: "'Syne', sans-serif",
