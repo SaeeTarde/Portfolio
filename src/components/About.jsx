@@ -52,7 +52,7 @@ const About = () => {
               display: "flex",
               alignItems: "center",
               gap: "0.75rem",
-              marginBottom: "1rem",
+              marginBottom: "0.2rem",
             }}
           >
             <span
@@ -84,7 +84,7 @@ const About = () => {
           >
             {/* Text side */}
             <div>
-              <h2
+              <h3
                 className="section-heading"
                 style={{
                   fontSize: "clamp(2rem, 4vw, 3rem)",
@@ -96,7 +96,7 @@ const About = () => {
                 Building systems that{" "}
                 <span className="gradient-text">scale</span> — and feel good to
                 use
-              </h2>
+              </h3>
 
               <p
                 style={{

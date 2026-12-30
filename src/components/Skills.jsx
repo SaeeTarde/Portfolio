@@ -43,7 +43,7 @@ const skillGroups = [
     category: "Tools",
     icon: "✦",
     color: "#4dc3ff",
-    skills: ["Git", "GitHub", "VS Code", "Postman"],
+    skills: ["Git", "GitHub", "VS Code", "Postman", "Docker"],
   },
   {
     category: "Cloud (AWS)",

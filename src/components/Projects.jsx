@@ -4,10 +4,69 @@ import { motion } from "framer-motion";
 const projects = [
   {
     number: "01",
+    title: "MigrationGuard 🛡️",
+    description:
+      "A SQL migration safety tool that detects risky database changes before deployment. Uses static SQL analysis to identify dangerous queries, integrates with GitHub Actions to block unsafe migrations, and provides a FastAPI dashboard with scan history.",
+    tags: [
+      "Python",
+      "FastAPI",
+      "SQL",
+      "SQLite",
+      "Docker",
+      "GitHub Actions",
+      "CI/CD",
+    ],
+    color: "#38bdf8",
+    icon: "🛡️",
+    domain: "DevOps / Database Security",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/SaeeTarde/MigrationGuard",
+      },
+    ],
+  },
+
+  {
+    number: "02",
+    title: "Photo Booth 📸",
+    description:
+      "A real-time two-person photo booth: WebRTC video calls, a WebSocket room that syncs the countdown so both cameras capture at the same moment, plus photo filters and a live face-tracking filter.",
+    tags: [
+      "Node.js",
+      "WebSocket",
+      "WebRTC",
+      "Canvas API",
+      "face-api.js",
+    ],
+    color: "#7c6dff",
+    icon: "🎞️",
+    domain: "Real-Time / Full Stack",
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://photo-booth-fbb7.onrender.com/",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/SaeeTarde/Photo-Booth",
+      },
+    ],
+  },
+
+  {
+    number: "03",
     title: "SoulLines 🌸",
     description:
       "A full-stack, Pinterest-inspired quote sharing platform with likes, saves, comments, tag-based search and personalized feeds. Uses JWT access/refresh auth with HTTP cookies and Cloudinary for image uploads.",
-    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Cloudinary"],
+    tags: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "Cloudinary",
+    ],
     color: "#ff4dc4",
     icon: "💬",
     domain: "Full Stack",
@@ -18,62 +77,32 @@ const projects = [
       },
     ],
   },
+
   {
-    number: "02",
-    title: "Photo Booth 📸",
+    number: "04",
+    title: "Smart Waste Analytics ♻️",
     description:
-      "A real-time two-person photo booth: WebRTC video calls, a WebSocket room that syncs the countdown so both cameras capture at the same moment, plus photo filters and a live face-tracking filter.",
-    tags: ["Node.js", "WebSocket", "WebRTC", "Canvas API", "face-api.js"],
-    color: "#7c6dff",
-    icon: "🎞️",
-    domain: "Real-Time / Full Stack",
-    links: [
-      { label: "Live Demo", href: "https://photo-booth-fbb7.onrender.com/" },
-      { label: "GitHub", href: "https://github.com/SaeeTarde/Photo-Booth" },
+      "An AI-powered waste classification and recommendation system using MobileNetV2 and transfer learning to identify waste categories from images. Integrates a FastAPI backend with a sustainability engine that provides disposal recommendations, confidence scores and eco-scores.",
+    tags: [
+      "Python",
+      "TensorFlow",
+      "MobileNetV2",
+      "Deep Learning",
+      "FastAPI",
+      "Computer Vision",
+      "ESP32",
+      "IoT",
     ],
-  },
-  {
-    number: "03",
-    title: "Smart Leave Management Engine",
-    description:
-      "A serverless multi-level approval workflow built with Step Functions and Lambda that enforces leave quotas and sends SES alerts, exposed through API Gateway REST APIs.",
-    tags: ["AWS", "Lambda", "Step Functions", "API Gateway", "SES"],
-    color: "#f6a740",
-    icon: "☁️",
-    domain: "AWS Cloud / Serverless",
+    color: "#45d483",
+    icon: "♻️",
+    domain: "AI / IoT / Sustainability",
     links: [
       {
         label: "GitHub",
-        href: "https://github.com/MEENAKSHYDARISH/Smart-Leave-Absence-Management-Engine-",
+        href: "https://github.com/SaeeTarde/smart-waste-classification",
       },
     ],
   },
-
-{
-  number: "04",
-  title: "Smart Waste Analytics ♻️",
-  description:
-    "An AI-powered waste classification and recommendation system using MobileNetV2 and transfer learning to identify waste categories from images. Integrates a FastAPI backend with a sustainability engine that provides disposal recommendations, confidence scores and eco-scores.",
-  tags: [
-    "Python",
-    "TensorFlow",
-    "MobileNetV2",
-    "Deep Learning",
-    "FastAPI",
-    "Computer Vision",
-    "ESP32",
-    "IoT"
-  ],
-  color: "#45d483",
-  icon: "♻️",
-  domain: "AI / IoT / Sustainability",
-  links: [
-    {
-      label: "GitHub",
-      href: "https://github.com/SaeeTarde/smart-waste-classification",
-    },
-  ],
-},
 ];
 
 const ProjectCard = ({ project, index }) => {
@@ -96,6 +125,8 @@ const ProjectCard = ({ project, index }) => {
           padding: "2rem",
           height: "100%",
           position: "relative",
+          display: "flex",
+          flexDirection: "column",
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -122,8 +153,12 @@ const ProjectCard = ({ project, index }) => {
               justifyContent: "center",
               fontSize: "1.5rem",
               transition: "all 0.35s ease",
-              boxShadow: hovered ? `0 0 24px ${project.color}40` : "none",
-              transform: hovered ? "scale(1.08) rotate(-4deg)" : "none",
+              boxShadow: hovered
+                ? `0 0 24px ${project.color}40`
+                : "none",
+              transform: hovered
+                ? "scale(1.08) rotate(-4deg)"
+                : "none",
             }}
           >
             {project.icon}
@@ -135,7 +170,9 @@ const ProjectCard = ({ project, index }) => {
               fontFamily: "'Syne', sans-serif",
               fontWeight: 800,
               fontSize: "0.85rem",
-              color: hovered ? project.color : "rgba(136,146,164,0.3)",
+              color: hovered
+                ? project.color
+                : "rgba(136,146,164,0.3)",
               letterSpacing: "0.08em",
               transition: "color 0.3s ease",
             }}
@@ -210,13 +247,20 @@ const ProjectCard = ({ project, index }) => {
         </div>
 
         {/* Links */}
-        <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "1.25rem",
+            flexWrap: "wrap",
+            marginTop: "auto",
+          }}
+        >
           {project.links.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{
                 color: hovered ? project.color : "#8892a4",
                 fontSize: "0.82rem",
@@ -230,12 +274,15 @@ const ProjectCard = ({ project, index }) => {
               }}
             >
               {link.label}
+
               <span
                 style={{
                   fontSize: "1rem",
                   transition: "transform 0.3s ease",
                   display: "inline-block",
-                  transform: hovered ? "translateX(4px)" : "none",
+                  transform: hovered
+                    ? "translateX(4px)"
+                    : "none",
                 }}
               >
                 ↗
@@ -274,13 +321,28 @@ const Projects = () => {
           transition={{ duration: 0.7 }}
           style={{ marginBottom: "3.5rem" }}
         >
-          <h2 style={{ fontSize: "2.5rem", color: "#fff" }}>
-            Projects that <span style={{ color: "#ff4dc4" }}>matter</span>
+          <h2
+            style={{
+              fontSize: "2.5rem",
+              color: "#fff",
+            }}
+          >
+            Projects that{" "}
+            <span style={{ color: "#ff4dc4" }}>
+              matter
+            </span>
           </h2>
 
-          <p style={{ color: "#8892a4", maxWidth: "500px", marginTop: "1rem" }}>
-            A blend of full-stack, real-time and cloud projects — built to solve
-            real problems and create meaningful impact.
+          <p
+            style={{
+              color: "#8892a4",
+              maxWidth: "500px",
+              marginTop: "1rem",
+            }}
+          >
+            A blend of full-stack, real-time, AI and DevOps
+            projects built to solve real problems and create
+            meaningful impact.
           </p>
         </motion.div>
 
@@ -288,12 +350,17 @@ const Projects = () => {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(300px, 1fr))",
             gap: "1.5rem",
           }}
         >
           {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={i}
+            />
           ))}
         </div>
       </div>
