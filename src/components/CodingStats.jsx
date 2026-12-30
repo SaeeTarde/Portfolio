@@ -321,22 +321,6 @@ const LeetCodeCard = ({ lc, error }) => {
             </p>
           </div>
         </div>
-        {lc?.ranking && (
-          <div
-            style={{
-              padding: "0.28rem 0.8rem",
-              borderRadius: "9999px",
-              background: "rgba(255,77,196,0.08)",
-              border: "1px solid rgba(255,77,196,0.22)",
-              fontFamily: "'Syne', sans-serif",
-              fontWeight: 700,
-              fontSize: "0.7rem",
-              color: COLOR,
-            }}
-          >
-            Rank #{Number(lc.ranking).toLocaleString()}
-          </div>
-        )}
       </div>
 
       {error ? (

@@ -125,9 +125,8 @@ const Hero = () => {
         >
           Final-year Electronics &amp; Computer Engineering student building{" "}
           <span style={{ color: "#c9d8ff", fontStyle: "italic" }}>
-            scalable serverless and full-stack systems
+            full-stack software solutions
           </span>{" "}
-          on AWS.
         </motion.p>
 
         {/* CTAs */}

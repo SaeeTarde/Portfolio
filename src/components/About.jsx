@@ -8,7 +8,8 @@ const stats = [
 ];
 
 const focusTags = [
-  "Serverless on AWS",
+  "Software Engineering",
+  "Cloud & Serverless",
   "Full-Stack Development",
   "DSA & Problem Solving",
 ];
@@ -93,9 +94,8 @@ const About = () => {
                   lineHeight: 1.15,
                 }}
               >
-                Building systems that{" "}
-                <span className="gradient-text">scale</span> — and feel good to
-                use
+                Turning ideas into{" "}
+                <span className="gradient-text">scalable solutions</span>
               </h3>
 
               <p
@@ -106,12 +106,13 @@ const About = () => {
                   fontSize: "1rem",
                 }}
               >
-                I’m a final-year Electronics &amp; Computer Engineering student
-                at Pune Institute of Computer Technology (PICT) with a CGPA of
-                9.4, building scalable serverless and full-stack systems on AWS.
-                I’m strong in object-oriented design, data structures &amp;
-                algorithms, operating systems and complexity analysis, with 400+
-                DSA problems solved.
+                 I'm a final-year Electronics &amp; Computer Engineering
+  student at Pune Institute of Computer Technology (PICT),
+  with a CGPA of 9.4. I'm passionate about software
+  engineering, backend development and cloud computing.
+  With 400+ DSA problems solved, I have a strong foundation
+  in data structures, object-oriented programming, DBMS
+  and operating systems.
               </p>
 
               <p
@@ -122,10 +123,13 @@ const About = () => {
                   fontSize: "1rem",
                 }}
               >
-                As a Cloud Intern at F13 Technologies, I’ve earned 6 AWS Partner
-                accreditations and built serverless projects end to end. I love
-                turning ideas into real-world products — from React and Node.js
-                apps to real-time WebRTC experiences.
+                 During my internship at F13 Technologies, I worked on
+  serverless applications using AWS Lambda, API Gateway,
+  DynamoDB and S3. I have also earned 6 AWS Partner
+  accreditations. From building full-stack applications
+  and real-time systems to developing automated SQL
+  migration safety tools, I enjoy solving practical
+  problems through clean, reliable and scalable code.
               </p>
 
               <div
@@ -236,7 +240,7 @@ const About = () => {
                 <p
                   style={{ color: "#8892a4", fontSize: "0.875rem", margin: 0 }}
                 >
-                  Cloud &amp; Full Stack Developer
+                  Software Engineer | Cloud &amp; Full Stack
                 </p>
                 <p
                   style={{

@@ -435,3 +435,9 @@ body::before {
 .projects-section {
   margin-top: 100px;
 }
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}

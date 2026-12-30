@@ -1,0 +1,30 @@
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+
+  background: #ffb3d9;
+
+  box-shadow:
+    0 0 6px #ff69b4,
+    0 0 12px #ff69b4,
+    0 0 20px #ff1493;
+
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--move-x)),
+      calc(-50% + var(--move-y))
+    ) scale(0);
+  }
+}
