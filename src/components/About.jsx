@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import profileImg from "../assets/profile.jpg";
 
 const stats = [
-  { value: "9.4", label: "CGPA" },
+  { value: "9.4/10", label: "CGPA" },
   { value: "400+", label: "DSA Problems" },
   { value: "6", label: "AWS Accreditations" },
 ];
